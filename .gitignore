@@ -1,0 +1,119 @@
+# Продукты сборки
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.lib
+*.a
+*.out
+*.app
+
+# Директории сборки
+/build/
+/bin/
+/obj/
+/Debug/
+/Release/
+/x64/
+/x86/
+/*.dSYM/
+
+# Файлы VS Code
+.vscode/
+*.code-workspace
+
+# Файлы IDE
+*.user
+*.userosscache
+*.sln.docstates
+
+# Прекомпилированные заголовки
+*.gch
+*.pch
+
+# Файлы зависимостей
+*.d
+*.P
+
+# Временные файлы
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~*
+
+# Логи и базы данных
+*.log
+*.db
+*.sqlite
+
+# Результаты тестов
+coverage/
+*.gcno
+*.gcda
+*.gcov
+
+# Архивы
+*.tar
+*.gz
+*.zip
+*.7z
+*.rar
+
+# Директории зависимостей
+/vcpkg_installed/
+/vcpkg.json
+/conanbuildinfo.*
+/CMakeUserPresets.json
+
+# Директории с результатами
+/output/
+/out/
+/build/
+
+# Файлы компилятора
+*.ilk
+*.pdb
+*.idb
+*.pdb
+*.msvc
+
+# Файлы CLion
+.idea/
+cmake-build-*/
+
+# Файлы Qt Creator
+*.user
+*.creator
+*.config
+*.cflags
+*.cxxflags
+*.includes
+
+# Дополнительно для Windows
+Thumbs.db
+Desktop.ini
+
+# Дополнительно для macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Дополнительно для Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+prog
+src/prog
+src/program

@@ -248,23 +248,23 @@ tree delete_node(tree t, int val)
 }
 
 
-void print_tree(tree t, int depth)
-{
-    if (t == NULL) return;
+// void print_tree(tree t, int depth)
+// {
+//     if (t == NULL) return;
     
-    // Сначала печатаем правое поддерево (для визуализации сверху вниз)
-    print_tree(t->r, depth + 1);
+//     // Сначала печатаем правое поддерево (для визуализации сверху вниз)
+//     print_tree(t->r, depth + 1);
     
-    // Печатаем текущий узел с отступом
-    for (int i = 0; i < depth; i++)
-    {
-        printf("    "); // 4 пробела на уровень глубины
-    }
-    printf("%d\n", t->val);
+//     // Печатаем текущий узел с отступом
+//     for (int i = 0; i < depth; i++)
+//     {
+//         printf("    "); // 4 пробела на уровень глубины
+//     }
+//     printf("%d\n", t->val);
     
-    // Печатаем левое поддерево
-    print_tree(t->l, depth + 1);
-}
+//     // Печатаем левое поддерево
+//     print_tree(t->l, depth + 1);
+// }
 
 
 
