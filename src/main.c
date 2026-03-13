@@ -8,13 +8,17 @@
 
 void cli(tree *t, char* command)
 {
+
     int val = 0;
     
     // Разбираем команду
     char *cmd = strtok(command, " ");
     char *val_str = strtok(NULL, " ");
+
     
-    if (val_str != NULL) {
+    
+    if (val_str != NULL) 
+    {
         val = atoi(val_str);
     }
 
@@ -98,9 +102,16 @@ int main()
     
     while(1)
     {
-        printf("\n> ");
+        printf("> ");
         fgets(command, sizeof(command), stdin);
+        
         command[strcspn(command, "\n")] = 0;  // убираем \n
+
+        if (strlen(command) == 0)
+        {
+            printf("Введите команду!\n");
+            continue;
+        }
         
         if (strcmp(command, "quit") == 0)
         {
