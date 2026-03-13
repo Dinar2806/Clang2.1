@@ -1,5 +1,4 @@
-#ifndef STRUCTS_H
-#define STRUCTS_H
+
 
 // Определение типа для дерева
 typedef struct node node;
@@ -45,5 +44,3 @@ tree delete_node(tree t, int val);
 
 // Печать дерева (симметричный обход)
 void print_tree(tree t, int depth);
-
-#endif // STRUCTS_H
