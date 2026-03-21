@@ -42,5 +42,11 @@ tree find_min_in_right(tree t);
 // Удаление значения из дерева
 tree delete_node(tree t, int val);
 
-// Печать дерева (симметричный обход)
+// Печать дерева
 void print_tree(tree t, int depth);
+
+// Обход дерева
+void _traversal(tree root);
+
+// Вывод узла дерева
+void _print_node(tree node, int depth);

@@ -23,6 +23,11 @@ tree empty_tree()
     return NULL;
 }
 
+int is_empty(tree t)
+{
+    return t == NULL;
+}
+
 tree build_tree(int val, tree l, tree r)
 {
     tree new = malloc(sizeof(node));
@@ -41,12 +46,51 @@ tree build_tree(int val, tree l, tree r)
 
 void destroy(tree t)
 {
-    if (t != NULL)
+    if (is_empty(t))
     {
-        destroy(t->l);
-        destroy(t->r);
-        free(t);
+        return;
     }
+        
+    
+    int capacity = 10;
+    tree* stack = malloc(sizeof(tree) * capacity);
+    int top = -1;
+    
+    stack[++top] = t;
+    
+    while (top >= 0)
+    {
+        tree current = stack[top];
+        
+        if (current->l != NULL)
+        {
+            if (top + 1 >= capacity)
+            {
+                capacity *= 2;
+                stack = realloc(stack, sizeof(tree) * capacity);
+            }
+            stack[++top] = current->l;
+            current->l = NULL;
+            continue;
+        }
+        
+        if (current->r != NULL)
+        {
+            if (top + 1 >= capacity)
+            {
+                capacity *= 2;
+                stack = realloc(stack, sizeof(tree) * capacity);
+            }
+            stack[++top] = current->r;
+            current->r = NULL;
+            continue;
+        }
+        
+        tree to_delete = stack[top--];
+        free(to_delete);
+    }
+    
+    free(stack);
 }
 
 tree left(tree t)
@@ -64,10 +108,7 @@ int value(tree t)
     return t->val;
 }
 
-int is_empty(tree t)
-{
-    return t == NULL;
-}
+
 
 
 
@@ -237,22 +278,61 @@ tree delete_node(tree t, int val)
 }
 
 
-void print_tree(tree t, int depth)
+void _print_node(tree node, int depth)
 {
-    if (t == NULL) return;
-    
-    // Сначала печатаем правое поддерево (для визуализации сверху вниз)
-    print_tree(t->r, depth + 1);
-    
-    // Печатаем текущий узел с отступом
     for (int i = 0; i < depth; i++)
     {
-        printf("    "); // 4 пробела на уровень глубины
+        printf("    ");
     }
-    printf("%d\n", t->val);
+    printf("%d\n", node->val);
+}
+
+void _traversal(tree root)
+{
+    if (root == NULL) return;
     
-    // Печатаем левое поддерево
-    print_tree(t->l, depth + 1);
+    typedef struct frame 
+    {
+        tree node;
+        int depth;
+        int state;
+    } frame;
+    
+    frame* stack = malloc(sizeof(frame) * 100);
+    int top = -1;
+    
+    stack[++top] = (frame){root, 0, 0};
+    
+    while (top >= 0)
+    {
+        frame current = stack[top--];
+        
+        if (current.state == 0)
+        {
+            if (current.node->r != NULL)
+            {
+                stack[++top] = (frame){current.node->r, current.depth + 1, 0};
+            }
+            
+            stack[++top] = (frame){current.node, current.depth, 1};
+            
+            if (current.node->l != NULL)
+            {
+                stack[++top] = (frame){current.node->l, current.depth + 1, 0};
+            }
+        }
+        else
+        {
+            _print_node(current.node, current.depth);
+        }
+    }
+    
+    free(stack);
+}
+
+void print_tree(tree t)
+{
+    _traversal(t);
 }
 
 

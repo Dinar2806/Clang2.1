@@ -4,11 +4,14 @@
 #include "get_leaf.h"
 #include "string.h"
 
+// дестрой итеративно, принт итеративно, ЕОФ обработать
+
 
 
 void cli(tree *t, char* command)
 {
 
+    
     int val = 0;
     
     // Разбираем команду
@@ -21,7 +24,7 @@ void cli(tree *t, char* command)
     {
         val = atoi(val_str);
     }
-
+    
     // Сравниваем с полными названиями команд
     if (strcmp(cmd, "init") == 0) // инициализация
     {
@@ -32,7 +35,7 @@ void cli(tree *t, char* command)
         *t = empty_tree();
         printf("Дерево инициализировано\n");
     }
-    else if (strcmp(cmd, "insert") == 0) // добавление
+    else if (strcmp(cmd, "insert") == 0 || strcmp(cmd, "i") == 0) // добавление
     {
         if (val_str == NULL) {
             printf("Ошибка: укажите значение\n");
@@ -99,29 +102,40 @@ int main()
     char command[100];
     
     printf("Управление деревом (help - помощь)\n");
-    
+    int c;
     while(1)
     {
         printf("> ");
-        fgets(command, sizeof(command), stdin);
-        
-        command[strcspn(command, "\n")] = 0;  // убираем \n
+        if(fgets(command, sizeof(command), stdin) != NULL)
+        {
+            command[strcspn(command, "\n")] = 0;  // убираем \n
+            
+            if (strlen(command) == 0)
+            {
+                printf("Введите команду!\n");
+                continue;
+            }
+            
+            if (strcmp(command, "quit") == 0)
+            {
+                if (root != NULL)
+                    destroy(root);
+                printf("Выход...\n");
+                break;
+            }
+            
+            cli(&root, command);
+        }
 
-        if (strlen(command) == 0)
+        else 
         {
-            printf("Введите команду!\n");
-            continue;
+            return 0;
         }
         
-        if (strcmp(command, "quit") == 0)
-        {
-            if (root != NULL)
-                destroy(root);
-            printf("Выход...\n");
-            break;
-        }
         
-        cli(&root, command);
+        
+        
+        
     }
     
     return 0;
